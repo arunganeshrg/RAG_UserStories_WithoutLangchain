@@ -1,0 +1,237 @@
+[
+  {
+    "storyId": "US-001",
+    "text": "As a daycare nurse, I want to record and manage my daily patient care activities so that treatment progress, medication, and discharge readiness are accurately tracked.",
+    "summary": "Nurse workflow for patient care activity recording and tracking",
+    "projectName": "Daycare Ward Management",
+    "priority": "high",
+    "risk": "medium",
+    "metadata": {
+      "department": "Nursing",
+      "module": "Patient Care",
+      "compliance": ["HIPAA", "HL7"],
+      "tags": ["nursing", "patient-care", "tracking", "daycare"]
+    }
+  },
+  {
+    "storyId": "US-002",
+    "text": "As a doctor, I want to access real-time patient vitals and medication history during rounds so that I can make informed treatment decisions quickly.",
+    "summary": "Doctor access to real-time patient data for treatment decisions",
+    "projectName": "Clinical Decision Support",
+    "priority": "critical",
+    "risk": "high",
+    "metadata": {
+      "department": "Medical",
+      "module": "Clinical Dashboard",
+      "compliance": ["HIPAA", "HL7", "FDA"],
+      "tags": ["doctor", "vitals", "medication", "real-time", "clinical"]
+    }
+  },
+  {
+    "storyId": "US-003",
+    "text": "As a pharmacist, I want to validate drug interactions and allergies when processing prescriptions so that patient safety is ensured.",
+    "summary": "Pharmacy drug interaction and allergy validation system",
+    "projectName": "Drug Safety Module",
+    "priority": "critical",
+    "risk": "critical",
+    "metadata": {
+      "department": "Pharmacy",
+      "module": "Drug Interaction Engine",
+      "compliance": ["FDA", "DEA", "HIPAA"],
+      "tags": [
+        "pharmacy",
+        "drug-interaction",
+        "allergies",
+        "safety",
+        "validation"
+      ]
+    }
+  },
+  {
+    "storyId": "US-004",
+    "text": "As a lab technician, I want to upload and link test results to patient records so that healthcare providers have immediate access to diagnostic information.",
+    "summary": "Lab results integration with patient electronic health records",
+    "projectName": "Laboratory Information System",
+    "priority": "high",
+    "risk": "medium",
+    "metadata": {
+      "department": "Laboratory",
+      "module": "Results Management",
+      "compliance": ["CLIA", "HIPAA", "HL7"],
+      "tags": ["lab", "test-results", "ehr-integration", "diagnostics"]
+    }
+  },
+  {
+    "storyId": "US-005",
+    "text": "As an administrator, I want to generate compliance reports for HIPAA audits so that regulatory requirements are met efficiently.",
+    "summary": "Automated HIPAA compliance reporting for regulatory audits",
+    "projectName": "Compliance Management System",
+    "priority": "medium",
+    "risk": "high",
+    "metadata": {
+      "department": "Administration",
+      "module": "Compliance Reporting",
+      "compliance": ["HIPAA", "SOX", "HITECH"],
+      "tags": ["admin", "compliance", "hipaa", "audit", "reporting"]
+    }
+  },
+  {
+    "storyId": "US-006",
+    "text": "As a patient, I want to access my medical records and test results through a secure patient portal so that I can stay informed about my health status.",
+    "summary": "Patient portal for secure access to personal health information",
+    "projectName": "Patient Engagement Platform",
+    "priority": "medium",
+    "risk": "medium",
+    "metadata": {
+      "department": "Patient Services",
+      "module": "Patient Portal",
+      "compliance": ["HIPAA", "21 CFR Part 11"],
+      "tags": [
+        "patient",
+        "portal",
+        "medical-records",
+        "self-service",
+        "security"
+      ]
+    }
+  },
+  {
+    "storyId": "US-007",
+    "text": "As a billing specialist, I want to automatically generate insurance claims from procedure codes so that revenue cycle management is streamlined.",
+    "summary": "Automated insurance claim generation from medical procedure coding",
+    "projectName": "Revenue Cycle Management",
+    "priority": "high",
+    "risk": "low",
+    "metadata": {
+      "department": "Billing",
+      "module": "Claims Processing",
+      "compliance": ["CMS", "ICD-10", "CPT"],
+      "tags": ["billing", "insurance", "claims", "automation", "revenue-cycle"]
+    }
+  },
+  {
+    "storyId": "US-008",
+    "text": "As a radiologist, I want to integrate DICOM images with AI diagnostic tools so that image analysis and reporting accuracy is improved.",
+    "summary": "AI-enhanced radiology workflow with DICOM image analysis",
+    "projectName": "Radiology AI Integration",
+    "priority": "medium",
+    "risk": "high",
+    "metadata": {
+      "department": "Radiology",
+      "module": "Image Analysis",
+      "compliance": ["FDA", "DICOM", "HIPAA"],
+      "tags": ["radiology", "dicom", "ai", "diagnostics", "imaging"]
+    }
+  },
+  {
+    "storyId": "US-009",
+    "text": "As a nurse manager, I want to track staff schedules and patient assignments so that workload distribution is optimized for quality care.",
+    "summary": "Staff scheduling and patient assignment optimization system",
+    "projectName": "Workforce Management",
+    "priority": "medium",
+    "risk": "low",
+    "metadata": {
+      "department": "Nursing Management",
+      "module": "Staff Scheduling",
+      "compliance": ["Joint Commission", "CMS"],
+      "tags": [
+        "scheduling",
+        "staff-management",
+        "workload",
+        "nursing",
+        "optimization"
+      ]
+    }
+  },
+  {
+    "storyId": "US-010",
+    "text": "As an emergency physician, I want immediate access to patient allergies and critical medications during triage so that life-threatening situations are avoided.",
+    "summary": "Emergency access to critical patient safety information during triage",
+    "projectName": "Emergency Department System",
+    "priority": "critical",
+    "risk": "critical",
+    "metadata": {
+      "department": "Emergency Medicine",
+      "module": "Critical Alert System",
+      "compliance": ["Joint Commission", "HIPAA", "CMS"],
+      "tags": ["emergency", "triage", "allergies", "critical-meds", "safety"]
+    }
+  },
+  {
+    "storyId": "US-011",
+    "text": "As a radiology technician, I want to manage my worklist of imaging procedures so that patient scans are completed efficiently and in priority order.",
+    "summary": "Radiology technician worklist management for efficient imaging workflow",
+    "projectName": "Radiology Information System",
+    "priority": "high",
+    "risk": "medium",
+    "metadata": {
+      "department": "Radiology",
+      "module": "Worklist Management",
+      "compliance": ["DICOM", "HIPAA", "ACR"],
+      "tags": ["radiology", "technician", "worklist", "imaging", "workflow"]
+    }
+  },
+  {
+    "storyId": "US-012",
+    "text": "As a radiology technician, I want to view pending imaging transactions in my worklist so that I can prioritize urgent scans and manage my daily workflow effectively.",
+    "summary": "Radiology transactions and worklist viewing for technicians",
+    "projectName": "Radiology Workflow System",
+    "priority": "high",
+    "risk": "low",
+    "metadata": {
+      "department": "Radiology",
+      "module": "Transaction Management",
+      "compliance": ["DICOM", "HIPAA"],
+      "tags": [
+        "radiology",
+        "transactions",
+        "technicians",
+        "worklist",
+        "imaging",
+        "workflow"
+      ]
+    }
+  },
+  {
+    "storyId": "US-013",
+    "text": "As a radiology technician, I want to access patient radiology transactions and worklist functionality so that imaging procedures are performed according to clinical protocols and patient safety requirements.",
+    "summary": "Comprehensive radiology technician access to transactions and worklist",
+    "projectName": "Radiology Operations Platform",
+    "priority": "critical",
+    "risk": "medium",
+    "metadata": {
+      "department": "Radiology",
+      "module": "Operations Management",
+      "compliance": ["DICOM", "HIPAA", "Joint Commission"],
+      "tags": [
+        "radiology",
+        "technician",
+        "transactions",
+        "worklist",
+        "functionality",
+        "protocols"
+      ]
+    }
+  },
+  {
+    "storyId": "US-014",
+    "text": "As a system administrator, I want the radiology transactions technicians worklist functionality to work reliably so that imaging workflows are not disrupted and patient care continues smoothly.",
+    "summary": "System reliability for radiology technician worklist functionality",
+    "projectName": "Radiology System Reliability",
+    "priority": "critical",
+    "risk": "high",
+    "metadata": {
+      "department": "IT Operations",
+      "module": "System Reliability",
+      "compliance": ["DICOM", "HIPAA", "ITIL"],
+      "tags": [
+        "radiology",
+        "transactions",
+        "technicians",
+        "worklist",
+        "functionality",
+        "reliability"
+      ]
+    }
+  }
+]

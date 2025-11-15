@@ -1,0 +1,488 @@
+{
+  "info": {
+    "name": "User Stories Search System API",
+    "description": "Production-ready search system with vector, BM25, and hybrid search capabilities for user stories analysis.",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "System Information",
+      "item": [
+        {
+          "name": "Get API Information",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api",
+              "host": ["{{baseUrl}}"],
+              "path": ["api"]
+            },
+            "description": "Get basic information about the API, including available endpoints and features."
+          },
+          "response": []
+        },
+        {
+          "name": "Get API Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "status"]
+            },
+            "description": "Get current API status including uptime, memory usage, and environment information."
+          },
+          "response": []
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "health"]
+            },
+            "description": "Check the health status of all services including database, embeddings, and LLM services."
+          },
+          "response": []
+        },
+        {
+          "name": "Health Check - Services Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "health", "services"]
+            },
+            "description": "Get detailed health information for each service component."
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for system information and health monitoring."
+    },
+    {
+      "name": "Search Operations",
+      "item": [
+        {
+          "name": "Vector Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"As a daycare nurse, I want to record and manage my daily patient care activities so that treatment progress, medication, and discharge readiness are accurately tracked.\",\n  \"limit\": 5,\n  \"includeAnalysis\": true,\n  \"includeSummary\": false,\n  \"filter\": {\n    \"priority\": \"high\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search/vector",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search", "vector"]
+            },
+            "description": "Perform semantic similarity search using Mistral AI embeddings."
+          },
+          "response": []
+        },
+        {
+          "name": "BM25 Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"patient care nursing workflow medication\",\n  \"limit\": 10,\n  \"includeAnalysis\": false,\n  \"includeSummary\": true,\n  \"filter\": {\n    \"department\": \"Nursing\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search/bm25",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search", "bm25"]
+            },
+            "description": "Perform keyword-based search using BM25 algorithm with MongoDB Atlas."
+          },
+          "response": []
+        },
+        {
+          "name": "Hybrid Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"EHR integration API patient data medication prescription\",\n  \"limit\": 8,\n  \"vectorWeight\": 0.7,\n  \"bm25Weight\": 0.3,\n  \"includeAnalysis\": true,\n  \"includeSummary\": true,\n  \"filter\": {\n    \"projectName\": \"Clinical Decision Support\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search/hybrid",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search", "hybrid"]
+            },
+            "description": "Perform hybrid search combining vector similarity and BM25 keyword matching."
+          },
+          "response": []
+        },
+        {
+          "name": "Unified Search (Auto-detect)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"HIPAA compliance HL7 data validation security audit\",\n  \"searchType\": \"hybrid\",\n  \"limit\": 10,\n  \"vectorWeight\": 0.6,\n  \"bm25Weight\": 0.4,\n  \"includeAnalysis\": true,\n  \"includeSummary\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"]
+            },
+            "description": "Unified search endpoint that supports all search types through searchType parameter."
+          },
+          "response": []
+        }
+      ],
+      "description": "Search operations using different algorithms and approaches."
+    },
+    {
+      "name": "AI Analysis",
+      "item": [
+        {
+          "name": "Analyze User Story",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userStory\": \"As an emergency physician, I want immediate access to patient allergies and critical medications during triage so that life-threatening situations are avoided.\",\n  \"searchLimit\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/analyze/story",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analyze", "story"]
+            },
+            "description": "Analyze a user story using LLM to find related stories and provide insights on linkages, dependencies, and improvements."
+          },
+          "response": []
+        }
+      ],
+      "description": "AI-powered analysis endpoints using Groq's LLaMA model."
+    },
+    {
+      "name": "Batch Operations",
+      "item": [
+        {
+          "name": "Batch Process User Stories",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userStories\": [\n    {\n      \"storyId\": \"US-TEST-001\",\n      \"text\": \"As a test user, I want to validate the batch processing functionality so that multiple stories can be indexed efficiently.\",\n      \"summary\": \"Test story for batch processing validation\",\n      \"projectName\": \"Test Project\",\n      \"priority\": \"medium\",\n      \"risk\": \"low\",\n      \"metadata\": {\n        \"department\": \"Testing\",\n        \"module\": \"Batch Processing\",\n        \"tags\": [\"test\", \"batch\", \"validation\"]\n      }\n    },\n    {\n      \"storyId\": \"US-TEST-002\",\n      \"text\": \"As a developer, I want to ensure that the embedding generation works correctly so that search results are accurate.\",\n      \"summary\": \"Test story for embedding generation\",\n      \"projectName\": \"Test Project\",\n      \"priority\": \"high\",\n      \"risk\": \"medium\",\n      \"metadata\": {\n        \"department\": \"Development\",\n        \"module\": \"Embeddings\",\n        \"tags\": [\"test\", \"embeddings\", \"accuracy\"]\n      }\n    }\n  ],\n  \"options\": {\n    \"batchSize\": 2,\n    \"upsert\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/batch/process",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "batch", "process"]
+            },
+            "description": "Process multiple user stories in batch, generating embeddings and storing them in the vector database."
+          },
+          "response": []
+        }
+      ],
+      "description": "Batch processing operations for multiple user stories."
+    },
+    {
+      "name": "Test Cases",
+      "item": [
+        {
+          "name": "Healthcare Workflow Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"As a daycare nurse, I want to record and manage my daily patient care activities so that treatment progress, medication, and discharge readiness are accurately tracked.\",\n  \"searchType\": \"hybrid\",\n  \"limit\": 5,\n  \"includeAnalysis\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"]
+            },
+            "description": "Test case for healthcare workflow related user stories."
+          },
+          "response": []
+        },
+        {
+          "name": "EHR Integration Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"EHR integration API patient data medication prescription\",\n  \"searchType\": \"vector\",\n  \"limit\": 10,\n  \"includeAnalysis\": false,\n  \"includeSummary\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"]
+            },
+            "description": "Test case for EHR integration related searches."
+          },
+          "response": []
+        },
+        {
+          "name": "Compliance and Security Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"HIPAA compliance HL7 data validation security audit\",\n  \"searchType\": \"bm25\",\n  \"limit\": 15,\n  \"filter\": {\n    \"compliance\": \"HIPAA\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"]
+            },
+            "description": "Test case for compliance and security related user stories."
+          },
+          "response": []
+        },
+        {
+          "name": "Emergency Medicine Analysis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userStory\": \"As an emergency physician, I want immediate access to patient allergies and critical medications during triage so that life-threatening situations are avoided.\",\n  \"searchLimit\": 7\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/analyze/story",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analyze", "story"]
+            },
+            "description": "Test case for emergency medicine user story analysis."
+          },
+          "response": []
+        }
+      ],
+      "description": "Predefined test cases for common healthcare scenarios."
+    },
+    {
+      "name": "Error Handling Tests",
+      "item": [
+        {
+          "name": "Empty Query Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"\",\n  \"searchType\": \"vector\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"]
+            },
+            "description": "Test validation for empty query - should return 400 error."
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Search Type Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"test query\",\n  \"searchType\": \"invalid_type\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"]
+            },
+            "description": "Test validation for invalid search type - should return 400 error."
+          },
+          "response": []
+        },
+        {
+          "name": "Excessive Limit Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"test query\",\n  \"limit\": 1000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"]
+            },
+            "description": "Test validation for excessive limit - should return 400 error."
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Required Fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchType\": \"vector\",\n  \"limit\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"]
+            },
+            "description": "Test validation for missing required query field - should return 400 error."
+          },
+          "response": []
+        },
+        {
+          "name": "Short User Story Analysis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userStory\": \"Short\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/analyze/story",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analyze", "story"]
+            },
+            "description": "Test validation for too short user story - should return 400 error."
+          },
+          "response": []
+        }
+      ],
+      "description": "Test cases for error handling and validation."
+    },
+    {
+      "name": "Load Testing",
+      "item": [
+        {
+          "name": "Rapid Search Requests",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"patient care nursing workflow {{$randomInt}}\",\n  \"searchType\": \"{{searchType}}\",\n  \"limit\": {{$randomInt}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"]
+            },
+            "description": "Load testing with rapid requests to test rate limiting. Use with Postman Runner for multiple iterations."
+          },
+          "response": []
+        }
+      ],
+      "description": "Load testing scenarios to validate rate limiting and performance."
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "searchType",
+      "value": "hybrid",
+      "type": "string"
+    }
+  ]
+}
